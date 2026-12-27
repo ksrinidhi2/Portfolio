@@ -1,9 +1,10 @@
+import type { MouseEvent } from 'react'
 import Portrait from './Portrait'
-import { navLinks, type NavLink } from '../data/navLinks'
+import { navLinks, type NavLink } from '../navLinks'
 import '../styles/hero.css'
 
 type HeroProps = {
-  onNavigate: (event: React.MouseEvent, link: NavLink) => void
+  onNavigate: (event: MouseEvent<HTMLAnchorElement>, link: NavLink) => void
 }
 
 const projectsLink = navLinks.find((link) => link.id === 'projects')!
