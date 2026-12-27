@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { navLinks, type NavLink } from '../data/navLinks'
+import type { MouseEvent } from 'react'
+import { navLinks, type NavLink } from '../navLinks'
 import '../styles/navbar.css'
 
 type NavbarProps = {
-  onNavigate: (event: React.MouseEvent, link: NavLink) => void
+  onNavigate: (event: MouseEvent<HTMLAnchorElement>, link: NavLink) => void
 }
 
 export default function Navbar({ onNavigate }: NavbarProps) {
