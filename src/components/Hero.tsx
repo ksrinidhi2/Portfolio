@@ -1,46 +1,41 @@
-import Portrait from './Portrait'
-import { navLinks, type NavLink } from '../data/navLinks'
+import ProjectImage from './ProjectImage'
+import { ArrowIcon } from './Icons'
+import { site } from '../data/site'
 import '../styles/hero.css'
 
-type HeroProps = {
-  onNavigate: (event: React.MouseEvent, link: NavLink) => void
-}
-
-const projectsLink = navLinks.find((link) => link.id === 'projects')!
-
-export default function Hero({ onNavigate }: HeroProps) {
+export default function Hero() {
   return (
-    <main className="hero" id="home">
+    <section id="home" className="hero" aria-labelledby="hero-name">
+      <h1 id="hero-name" className="hero__name">
+        <span>Srinidhi</span>
+        <span>Karanam.</span>
+        <span className="hero__asterisk" aria-hidden="true">✱</span>
+      </h1>
+
       <div className="hero__text">
-        <h1 className="hero__name">
-          <span className="hero__line">
-            <span>Srinidhi</span>
-          </span>{' '}
-          <span className="hero__line">
-            <span>Karanam</span>
-          </span>
-        </h1>
-
-        <p className="hero__title">Aspiring Software Developer — Building with AI.</p>
-
-        <div className="hero__bottom">
-          <p className="hero__intro">
-            Turning ideas into interactive, intelligent and meaningful experiences.
-          </p>
-          <a
-            className="hero__cta"
-            href={`#${projectsLink.id}`}
-            onClick={(event) => onNavigate(event, projectsLink)}
-          >
-            Explore My Work
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 19 19 5M8 5h11v11" />
-            </svg>
-          </a>
-        </div>
+        <p className="hero__role">{site.title}</p>
+        <p className="hero__intro">{site.intro}</p>
+        <a className="btn" href="#projects">
+          Explore My Work
+          <ArrowIcon />
+        </a>
       </div>
 
-      <Portrait />
-    </main>
+      <div className="hero__art-wrap">
+        <span className="deco hero__deco-lav" aria-hidden="true" />
+        <span className="deco hero__deco-rose" aria-hidden="true" />
+        <span className="deco hero__deco-star" aria-hidden="true">✦</span>
+        <ProjectImage
+          className="hero__art"
+          src={site.coverIllustration || undefined}
+          alt="Illustration of Srinidhi Karanam"
+          label="Cover illustration placeholder"
+        />
+      </div>
+
+      <a className="hero__scroll" href="#about">
+        ↓ Scroll to explore
+      </a>
+    </section>
   )
 }

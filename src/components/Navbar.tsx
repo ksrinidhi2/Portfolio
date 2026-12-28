@@ -1,58 +1,60 @@
 import { useEffect, useState } from 'react'
-import { navLinks, type NavLink } from '../data/navLinks'
+import { navItems, site } from '../data/site'
 import '../styles/navbar.css'
 
-type NavbarProps = {
-  onNavigate: (event: React.MouseEvent, link: NavLink) => void
-}
+export default function Navbar() {
+  const [open, setOpen] = useState(false)
 
-export default function Navbar({ onNavigate }: NavbarProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  // Let keyboard users close the mobile menu with Escape.
+  // Escape closes the mobile menu, and resizing to desktop resets it.
   useEffect(() => {
-    function handleKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') setMenuOpen(false)
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
     }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    function onResize() {
+      if (window.innerWidth > 900) setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
 
   return (
     <header className="navbar">
-      <a className="navbar__logo" href="#home" aria-label="Srinidhi Karanam, home">
-        <span className="navbar__mark" aria-hidden="true">SK</span>
-        <span className="navbar__name">Srinidhi Karanam</span>
+      <a className="navbar__logo" href="#home" aria-label={`${site.name}, back to top`}>
+        <span className="navbar__star" aria-hidden="true">✦</span>
+        <span>{site.name}</span>
       </a>
 
-      <button
-        type="button"
-        className="navbar__toggle"
-        aria-expanded={menuOpen}
-        aria-controls="main-menu"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? 'Close' : 'Menu'}
-      </button>
+      <div className="navbar__end">
+        <nav id="site-menu" className={`navbar__menu${open ? ' is-open' : ''}`} aria-label="Main">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} onClick={() => setOpen(false)}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      <nav id="main-menu" className={menuOpen ? 'navbar__menu is-open' : 'navbar__menu'} aria-label="Main">
-        <ul>
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                aria-current={link.id === 'home' ? 'page' : undefined}
-                onClick={(event) => {
-                  setMenuOpen(false)
-                  onNavigate(event, link)
-                }}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+        <a className="navbar__talk" href="#contact" onClick={() => setOpen(false)}>
+          Let’s Talk
+        </a>
+
+        <button
+          type="button"
+          className="navbar__toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
+      </div>
     </header>
   )
 }

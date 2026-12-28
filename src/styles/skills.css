@@ -1,0 +1,125 @@
+.skills {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 4vw, 64px);
+  padding: 72px var(--gutter) 88px;
+  border-top: 1px solid var(--ink);
+  overflow: hidden;
+}
+
+.skills__intro {
+  position: relative;
+  z-index: 1;
+}
+
+.skills__lede {
+  max-width: 16em;
+  margin-top: 40px;
+  font-size: 24px;
+  line-height: 1.45;
+}
+
+.skills__hint {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.skills__groups {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Each group is a toggle button: selecting one dims the others */
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 22px 26px;
+  border: 1px solid #d5cdcd;
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.skill-group:hover {
+  transform: translateY(-3px);
+  border-color: var(--cobalt);
+}
+
+.skill-group[aria-pressed='true'] {
+  border-color: var(--cobalt);
+  box-shadow: inset 0 4px 0 var(--cobalt);
+}
+
+.skills__groups.has-selection .skill-group:not([aria-pressed='true']) {
+  opacity: 0.45;
+}
+
+.skill-group__title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.skill-group__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 14px;
+}
+
+.skill-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 96px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  color: #fff;
+  font: 400 28px/1 var(--font-display);
+  transition: transform 0.35s ease;
+}
+
+.skill-group:hover .badge {
+  transform: translateY(-3px);
+}
+
+.badge-label {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.skills__lav {
+  left: 0;
+  bottom: 0;
+  width: 180px;
+  height: 90px;
+  background: var(--lavender);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 900px) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

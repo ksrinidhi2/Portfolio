@@ -1,55 +1,54 @@
 .navbar {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.25rem;
+  gap: 24px;
+  height: var(--nav-h);
   padding: 0 var(--gutter);
+  background: var(--paper);
   border-bottom: 1px solid var(--ink);
-  background: var(--white);
 }
 
 .navbar__logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-weight: 600;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.navbar__mark {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: var(--cobalt);
-  color: var(--white);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 900;
-  transition: background-color 0.25s;
+.navbar__star {
+  color: var(--navy);
+  font-size: 26px;
+  line-height: 1;
 }
 
-.navbar__logo:hover .navbar__mark {
-  background: var(--ink);
+.navbar__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
 }
 
 .navbar__menu ul {
   display: flex;
-  gap: clamp(1.25rem, 3vw, 2.75rem);
-  list-style: none;
+  gap: clamp(20px, 3vw, 44px);
 }
 
 .navbar__menu a {
   position: relative;
-  padding: 0.4rem 0;
-  font-size: 0.95rem;
+  padding: 6px 0;
+  font-size: 18px;
   font-weight: 500;
   text-decoration: none;
 }
 
-/* Underline that grows on hover and marks the current page */
+/* Underline grows on hover and focus */
 .navbar__menu a::after {
   content: '';
   position: absolute;
@@ -64,23 +63,38 @@
 }
 
 .navbar__menu a:hover::after,
-.navbar__menu a[aria-current='page']::after {
+.navbar__menu a:focus-visible::after {
   transform: scaleX(1);
+}
+
+.navbar__talk {
+  padding: 10px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.navbar__talk:hover {
+  background: var(--cobalt);
 }
 
 .navbar__toggle {
   display: none;
-  padding: 0.5rem 1rem;
+  padding: 8px 16px;
   border: 1px solid var(--ink);
   background: transparent;
-  color: var(--ink);
-  font: 600 0.9rem var(--font-body);
+  font-weight: 700;
   cursor: pointer;
 }
 
-@media (max-width: 720px) {
+/* Phones and small tablets: the links move into a drop-down menu */
+@media (max-width: 900px) {
   .navbar__toggle {
-    display: block;
+    display: inline-block;
   }
 
   .navbar__menu {
@@ -89,7 +103,8 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--white);
+    padding: 8px var(--gutter) 16px;
+    background: var(--paper);
     border-bottom: 1px solid var(--ink);
   }
 
@@ -100,12 +115,21 @@
   .navbar__menu ul {
     flex-direction: column;
     gap: 0;
-    padding: 0.5rem var(--gutter) 1rem;
   }
 
   .navbar__menu a {
-    display: inline-block;
-    padding: 0.7rem 0;
-    font-size: 1.1rem;
+    display: block;
+    padding: 12px 0;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar__talk {
+    display: none;
+  }
+
+  .navbar__logo span:last-child {
+    font-size: 17px;
   }
 }

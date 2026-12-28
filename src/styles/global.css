@@ -1,0 +1,237 @@
+/* Design tokens: change colours and fonts here */
+:root {
+  --paper: #fbf6f1;
+  --ink: #0e0d0e;
+  --muted: #5d5558;
+  --rule: #c9bfc0;
+  --card: #fffdfb;
+  --rose: #d99094;
+  --rose-deep: #a8344d;
+  --lavender: #a79cba;
+  --lavender-soft: #e4ddf6;
+  --cobalt: #2342c0;
+  --navy: #34447f;
+
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-script: 'Mr Dafoe', 'Brush Script MT', cursive;
+
+  --gutter: clamp(20px, 4vw, 56px);
+  --nav-h: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+main {
+  display: block;
+}
+
+/* Large condensed section titles */
+.title-xl {
+  font: 400 clamp(64px, 8.4vw, 112px)/0.92 var(--font-display);
+  text-transform: uppercase;
+}
+
+/* Underlined text links */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 0.25s ease;
+}
+
+.text-link:hover {
+  color: var(--cobalt);
+}
+
+/* Dark button with a gentle lift and lavender shadow on hover */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn:hover {
+  background: var(--cobalt);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--lavender);
+}
+
+.icon-arrow {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.25s ease;
+}
+
+.text-link:hover .icon-arrow,
+.btn:hover .icon-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Chips and tags */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.chip {
+  padding: 4px 16px;
+  border: 1.5px solid #6d6668;
+  border-radius: 30px;
+  background: var(--paper);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Decorative shapes: hidden from screen readers and never interactive */
+.deco {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Project screenshots and their placeholders */
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--lavender-soft);
+}
+
+.project-image--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 16px;
+  border: 1.5px dashed var(--ink);
+  background: var(--lavender-soft);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Scroll reveal: content is only hidden when JavaScript is running */
+.reveal {
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Gentle twinkle on the small stars, only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .navbar__star,
+  .hero__asterisk,
+  .hero__deco-star,
+  .contact__star,
+  .footer__star {
+    animation: twinkle 6s ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
