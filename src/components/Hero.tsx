@@ -15,7 +15,6 @@ export default function Hero() {
       <h1 id="hero-name" className="hero__name">
         <span>Srinidhi</span>
         <span>Karanam.</span>
-        <span className="hero__asterisk" aria-hidden="true">✱</span>
       </h1>
 
       <div className="hero__text">

@@ -1,10 +1,7 @@
-import { useState } from 'react'
 import { skillGroups } from '../data/skills'
 import '../styles/skills.css'
 
 export default function Skills() {
-  const [selected, setSelected] = useState<string | null>(null)
-
   return (
     <section id="skills" className="skills reveal" aria-labelledby="skills-title">
       <div className="skills__intro">
@@ -14,34 +11,28 @@ export default function Skills() {
           Toolkit.
         </h2>
         <p className="skills__lede">Tools I use, technologies I work with, and what I’m currently learning.</p>
-        <p className="skills__hint">Select a group to highlight it.</p>
       </div>
 
-      <div className={`skills__groups${selected ? ' has-selection' : ''}`}>
-        {skillGroups.map((group) => {
-          const active = selected === group.id
-          return (
-            <button
-              key={group.id}
-              type="button"
-              className="skill-group"
-              aria-pressed={active}
-              onClick={() => setSelected(active ? null : group.id)}
-            >
-              <span className="skill-group__title">{group.title}</span>
-              <span className="skill-group__badges">
-                {group.skills.map((skill) => (
-                  <span key={skill.name} className="skill-badge">
+      <div className="skills__groups">
+        {skillGroups.map((group) => (
+          <div key={group.id} className="skill-group">
+            <h3 className="skill-group__title">{group.title}</h3>
+            <ul className="skill-group__badges">
+              {group.skills.map((skill) => (
+                <li key={skill.name} className="skill-badge">
+                  {skill.logo ? (
+                    <img className="badge badge--logo" src={skill.logo} alt="" aria-hidden="true" />
+                  ) : (
                     <span className="badge" style={{ background: skill.color }} aria-hidden="true">
                       {skill.abbr}
                     </span>
-                    <span className="badge-label">{skill.name}</span>
-                  </span>
-                ))}
-              </span>
-            </button>
-          )
-        })}
+                  )}
+                  <span className="badge-label">{skill.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <span className="deco skills__lav" aria-hidden="true" />

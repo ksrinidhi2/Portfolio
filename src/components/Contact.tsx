@@ -31,6 +31,13 @@ export default function Contact() {
             </a>
           </li>
           <li>
+            <a className="pill-link" href={site.resume} target="_blank" rel="noopener noreferrer">
+              <span className="pill-link__mark" aria-hidden="true">PDF</span>
+              Resume
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
             <a className="pill-link" href={`mailto:${site.email}`}>
               <span className="pill-link__mark" aria-hidden="true">@</span>
               {site.email}
