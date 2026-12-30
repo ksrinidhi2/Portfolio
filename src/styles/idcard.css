@@ -222,19 +222,6 @@
 }
 
 /* Back: education block sits under the tagline */
-.id-back__edu {
-  display: grid;
-  gap: 4px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  font-size: 15px;
-  line-height: 1.35;
-}
-
-.id-back__edu b {
-  font-weight: 700;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .id-rig,
   .id-flip {
