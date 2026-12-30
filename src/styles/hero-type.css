@@ -1,0 +1,75 @@
+/* Hero typing line, buttons and caption */
+.hero__typing {
+  max-width: 22em;
+  margin-top: 14px;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.45;
+}
+
+.hero__word {
+  color: var(--cobalt);
+  font-weight: 700;
+}
+
+.hero__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--ink);
+  animation: hero-caret 1s steps(1) infinite;
+}
+
+@keyframes hero-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero__pill:hover,
+.hero__pill:focus-visible {
+  background: var(--lavender-soft);
+}
+
+.hero__pill--solid {
+  background: var(--ink);
+  color: #fff;
+}
+
+.hero__pill--solid:hover,
+.hero__pill--solid:focus-visible {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.hero__caption {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__caret {
+    animation: none;
+  }
+}

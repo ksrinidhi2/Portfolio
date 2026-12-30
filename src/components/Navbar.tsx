@@ -41,6 +41,10 @@ export default function Navbar() {
           </ul>
         </nav>
 
+        <a className="navbar__resume" href={site.resume} target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>
+
         <a className="navbar__talk" href="#contact" onClick={() => setOpen(false)}>
           Let’s Talk
         </a>

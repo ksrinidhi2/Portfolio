@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent, PointerEvent } from 'react'
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import ProjectImage from './ProjectImage'
 import { about } from '../data/about'
 import { site } from '../data/site'
@@ -14,14 +14,16 @@ const CLICK_SLOP = 6
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
 /**
- * A lanyard ID card in the hero. Drag it to swing and move it; it drops back
- * to rest on release. A click (or Enter / Space) flips it to the About side.
+ * A lanyard ID card in the hero. Drag it to move and swing it; on release it
+ * swings back and settles. A click (or Enter / Space) flips it to the About side.
  */
 export default function IdCard() {
   const [flipped, setFlipped] = useState(false)
   const [pose, setPose] = useState<Pose>(REST)
   const [dragging, setDragging] = useState(false)
+  const [swing, setSwing] = useState<Pose | null>(null)
   const drag = useRef<{ startX: number; startY: number; moved: boolean } | null>(null)
+  const lastPose = useRef<Pose>(REST)
   const nudgeTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(nudgeTimer.current), [])
@@ -39,19 +41,27 @@ export default function IdCard() {
     const dx = event.clientX - current.startX
     const dy = event.clientY - current.startY
     if (Math.abs(dx) + Math.abs(dy) > CLICK_SLOP) current.moved = true
-    setPose({
+    const next: Pose = {
       x: clamp(dx, -180, 180),
       y: clamp(dy, -60, 220),
       r: clamp(dx * 0.12, -28, 28),
-    })
+    }
+    lastPose.current = next
+    setPose(next)
   }
 
   function endDrag() {
     const current = drag.current
     drag.current = null
     setDragging(false)
-    setPose(REST) // springs back with the CSS transition
-    if (current && !current.moved) setFlipped((value) => !value)
+    if (current?.moved) {
+      // Swing from where it was let go, then settle back to rest
+      setSwing(lastPose.current)
+    } else if (current) {
+      setFlipped((value) => !value)
+    }
+    lastPose.current = REST
+    setPose(REST)
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -69,13 +79,27 @@ export default function IdCard() {
     }
   }
 
+  const rigStyle = {
+    transform: `translate(${pose.x}px, ${pose.y}px) rotate(${pose.r}deg)`,
+    ...(swing
+      ? {
+          '--x0': `${swing.x}px`,
+          '--y0': `${swing.y}px`,
+          '--r0': `${swing.r}deg`,
+        }
+      : {}),
+  } as CSSProperties
+
   return (
     <div className="id-stage">
       <span className="id-anchor" aria-hidden="true" />
 
       <div
-        className={`id-rig${dragging ? ' is-dragging' : ''}`}
-        style={{ transform: `translate(${pose.x}px, ${pose.y}px) rotate(${pose.r}deg)` }}
+        className={`id-rig${dragging ? ' is-dragging' : ''}${swing ? ' is-swinging' : ''}`}
+        style={rigStyle}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setSwing(null)
+        }}
       >
         <span className="id-lanyard" aria-hidden="true" />
 

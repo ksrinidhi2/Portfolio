@@ -67,6 +67,21 @@
   transform: scaleX(1);
 }
 
+.navbar__resume {
+  padding: 9px 16px;
+  border: 1px solid var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease;
+}
+
+.navbar__resume:hover,
+.navbar__resume:focus-visible {
+  background: var(--lavender-soft);
+}
+
 .navbar__talk {
   padding: 10px 20px;
   background: var(--ink);
@@ -125,7 +140,8 @@
 }
 
 @media (max-width: 600px) {
-  .navbar__talk {
+  .navbar__talk,
+  .navbar__resume {
     display: none;
   }
 
