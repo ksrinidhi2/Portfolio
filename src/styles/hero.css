@@ -65,7 +65,7 @@
   position: relative;
   grid-column: 2;
   grid-row: 1 / span 2;
-  min-height: 480px;
+  min-height: 580px;
 }
 
 .hero__art {
@@ -132,9 +132,8 @@
 
   .hero__art-wrap {
     width: 100%;
-    min-height: 0;
-    aspect-ratio: 4 / 4.2;
-    margin-top: -8vw;
+    min-height: 560px;
+    margin-top: 40px;
   }
 
   .hero__text {

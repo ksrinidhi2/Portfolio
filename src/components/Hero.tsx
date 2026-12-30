@@ -1,5 +1,5 @@
-import ProjectImage from './ProjectImage'
 import { ArrowIcon } from './Icons'
+import IdCard from './IdCard'
 import { site } from '../data/site'
 import '../styles/hero.css'
 
@@ -25,12 +25,7 @@ export default function Hero() {
         <span className="deco hero__deco-lav" aria-hidden="true" />
         <span className="deco hero__deco-rose" aria-hidden="true" />
         <span className="deco hero__deco-star" aria-hidden="true">✦</span>
-        <ProjectImage
-          className="hero__art"
-          src={site.coverIllustration || undefined}
-          alt="Illustration of Srinidhi Karanam"
-          label="Cover illustration placeholder"
-        />
+        <IdCard />
       </div>
 
       <a className="hero__scroll" href="#about">

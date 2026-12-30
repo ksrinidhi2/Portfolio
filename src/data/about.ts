@@ -9,5 +9,5 @@ export const about = {
     { label: 'Class XII', value: '98.1%' },
   ],
   skills: ['Python', 'Java', 'C (basic)', 'DSA fundamentals', 'SQL (learning)', 'AI/ML fundamentals'],
-  interests: ['AI • Web Dev', 'Fashion • Creativity'],
+  interests: ['AI • Web Dev', 'Design • Creativity'],
 }
