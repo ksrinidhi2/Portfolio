@@ -138,6 +138,7 @@ export default function IdCard() {
 
       <div ref={rigRef} className="id-rig">
         <span className="id-lanyard" aria-hidden="true" />
+        <span className="id-clip" aria-hidden="true" />
 
         <div
           className="id-card"
@@ -172,6 +173,16 @@ export default function IdCard() {
               <div className="id-back__top">About me</div>
               <p className="id-back__text">{about.paragraph}</p>
               <p className="id-back__tagline">{about.tagline}</p>
+              <div className="id-back__edu">
+                {about.education.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+                {about.scores.map((score) => (
+                  <span key={score.label}>
+                    <b>{score.label}</b> {score.value}
+                  </span>
+                ))}
+              </div>
               <ul className="id-back__interests" aria-label="Interests">
                 {about.interests.map((interest) => (
                   <li key={interest}>{interest}</li>

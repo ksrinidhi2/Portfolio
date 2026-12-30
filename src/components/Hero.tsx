@@ -38,9 +38,9 @@ export default function Hero() {
       </div>
 
       <div className="hero__art-wrap">
-        <span className="deco hero__deco-lav" aria-hidden="true" />
-        <span className="deco hero__deco-rose" aria-hidden="true" />
-        <span className="deco hero__deco-star" aria-hidden="true">✦</span>
+        <span className="hero__paper hero__paper--lav" aria-hidden="true" />
+        <span className="hero__paper hero__paper--grid" aria-hidden="true" />
+        <span className="hero__tape" aria-hidden="true" />
         <IdCard />
       </div>
 
