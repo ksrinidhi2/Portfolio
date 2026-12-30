@@ -165,15 +165,25 @@ export default function IdCard() {
                 label="Portrait placeholder: add public/images/about-portrait.png"
               />
               <div className="id-front__name">{site.name}</div>
-              <div className="id-front__meta">
-                <span>{about.education[2]}</span>
-              </div>
             </div>
 
             <div className="id-face id-back" aria-hidden={!flipped}>
-              <div className="id-back__top">About me</div>
-              <p className="id-back__text">{about.paragraph}</p>
-              <p className="id-back__tagline">{about.tagline}</p>
+              <div className="id-back__top">Find me</div>
+              <ul className="id-back__links">
+                <li>
+                  <a href={site.github} target="_blank" rel="noopener noreferrer">
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${site.email}`}>Email</a>
+                </li>
+              </ul>
               <ul className="id-back__interests" aria-label="Interests">
                 {about.interests.map((interest) => (
                   <li key={interest}>{interest}</li>

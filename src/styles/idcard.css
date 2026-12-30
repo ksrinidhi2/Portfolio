@@ -222,6 +222,29 @@
 }
 
 /* Back: education block sits under the tagline */
+.id-back__links {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.id-back__links a {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.id-back__links a:hover,
+.id-back__links a:focus-visible {
+  color: var(--cobalt);
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .id-rig,
   .id-flip {
