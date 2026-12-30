@@ -2,9 +2,10 @@ import { useEffect } from 'react'
 
 /**
  * Adds "is-visible" to elements with the "reveal" class as they scroll into view.
+ * Pass a key that changes when the page changes, so new elements are picked up.
  * With reduced motion, or without IntersectionObserver, everything shows at once.
  */
-export function useReveal() {
+export function useReveal(pageKey: string) {
   useEffect(() => {
     const elements = document.querySelectorAll<HTMLElement>('.reveal')
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -28,5 +29,5 @@ export function useReveal() {
 
     elements.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [pageKey])
 }
