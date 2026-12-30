@@ -55,10 +55,12 @@
   color: #fff;
 }
 
-.pill-link__mark {
-  width: 36px;
-  font-size: 16px;
-  font-weight: 700;
+/* Official brand icons, shown in their own colours */
+.pill-link__icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 /* Decorative: rose circle, navy star and a handwritten note */

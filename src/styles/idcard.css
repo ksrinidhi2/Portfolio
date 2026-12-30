@@ -37,8 +37,8 @@
   top: 0;
   left: 50%;
   width: 18px;
-  height: var(--id-lanyard);
   margin-left: -9px;
+  height: calc(var(--id-lanyard) + var(--pull, 0px));
   background:
     repeating-linear-gradient(
       90deg,
@@ -50,7 +50,7 @@
 
 .id-card {
   position: absolute;
-  top: var(--id-lanyard);
+  top: calc(var(--id-lanyard) + var(--pull, 0px));
   left: 0;
   width: 100%;
   aspect-ratio: 0.66 / 1;
@@ -110,12 +110,11 @@
   transform: rotateY(180deg);
 }
 
-/* Front */
+/* Front and back headings: plain black, no coloured band */
 .id-front__top,
 .id-back__top {
-  padding: 6px 10px;
-  background: var(--navy);
-  color: var(--paper);
+  padding: 0;
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -145,7 +144,7 @@
 .id-front__role {
   padding-top: 10px;
   border-top: 1px solid var(--rule);
-  color: var(--cobalt);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 700;
 }
@@ -179,15 +178,16 @@
   font-weight: 500;
 }
 
+/* Drop-in: the card swings into place around the fixed anchor */
 @keyframes id-drop {
   0% {
-    transform: translate(0, -140px) rotate(-16deg);
+    transform: rotate(-16deg);
   }
   60% {
-    transform: translate(0, 0) rotate(7deg);
+    transform: rotate(7deg);
   }
   100% {
-    transform: translate(0, 0) rotate(0deg);
+    transform: rotate(0deg);
   }
 }
 

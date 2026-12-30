@@ -5,35 +5,38 @@ import { about } from '../data/about'
 import { site } from '../data/site'
 import '../styles/idcard.css'
 
-type Vec = { x: number; y: number; r: number }
-type Body = Vec & { vx: number; vy: number; vr: number }
+/**
+ * The card hangs from a fixed anchor. Dragging swings it (rotation) and pulls
+ * it down the strap (pull). The anchor never moves, like a real lanyard.
+ */
+type Pose = { pull: number; r: number }
+type Body = Pose & { vPull: number; vr: number }
 
-const AT_REST: Body = { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0 }
-const NO_TARGET: Vec = { x: 0, y: 0, r: 0 }
-/** Movement below this many pixels counts as a click, not a drag. */
+const AT_REST: Body = { pull: 0, r: 0, vPull: 0, vr: 0 }
+const NO_TARGET: Pose = { pull: 0, r: 0 }
 const CLICK_SLOP = 6
 const MAX_STEP = 1 / 30
+const MAX_PULL = 150
+const MIN_PULL = -20
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
-/**
- * A lanyard ID card in the hero, moved by a small spring simulation.
- * While dragged, the card follows the pointer with a little lag. On release it
- * swings like a pendulum and settles. A click (or Enter / Space) flips it.
- */
 export default function IdCard() {
   const [flipped, setFlipped] = useState(false)
   const rigRef = useRef<HTMLDivElement>(null)
   const body = useRef<Body>({ ...AT_REST })
-  const target = useRef<Vec>(NO_TARGET)
+  const target = useRef<Pose>(NO_TARGET)
   const drag = useRef<{ startX: number; startY: number; moved: boolean } | null>(null)
   const frame = useRef<number | undefined>(undefined)
   const lastTime = useRef(0)
   const nudgeTimer = useRef<number | undefined>(undefined)
 
   function paint() {
-    const { x, y, r } = body.current
-    if (rigRef.current) rigRef.current.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`
+    const rig = rigRef.current
+    if (!rig) return
+    const { pull, r } = body.current
+    rig.style.transform = `rotate(${r}deg)`
+    rig.style.setProperty('--pull', `${pull}px`)
   }
 
   function step(now: number) {
@@ -43,15 +46,13 @@ export default function IdCard() {
     const t = target.current
     const dragging = drag.current !== null
 
-    // Position: a soft spring towards the target (the pointer, or rest)
-    const kPos = dragging ? 150 : 80
-    const cPos = 2 * Math.sqrt(kPos) * (dragging ? 0.75 : 0.5)
-    b.vx += (kPos * (t.x - b.x) - cPos * b.vx) * dt
-    b.vy += (kPos * (t.y - b.y) - cPos * b.vy) * dt
-    b.x += b.vx * dt
-    b.y += b.vy * dt
+    // Pull down the strap: a soft spring towards the target
+    const kPull = dragging ? 150 : 80
+    const cPull = 2 * Math.sqrt(kPull) * (dragging ? 0.75 : 0.5)
+    b.vPull += (kPull * (t.pull - b.pull) - cPull * b.vPull) * dt
+    b.pull += b.vPull * dt
 
-    // Rotation: a lightly damped pendulum, so it swings a few times before settling
+    // Swing: a lightly damped pendulum, so it swings a few times before settling
     const kRot = dragging ? 110 : 40
     const cRot = 2 * Math.sqrt(kRot) * (dragging ? 0.8 : 0.16)
     b.vr += (kRot * (t.r - b.r) - cRot * b.vr) * dt
@@ -60,8 +61,7 @@ export default function IdCard() {
     paint()
 
     const still =
-      Math.abs(b.x) + Math.abs(b.y) + Math.abs(b.r) < 0.02 &&
-      Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) < 0.02
+      Math.abs(b.pull) + Math.abs(b.r) < 0.02 && Math.abs(b.vPull) + Math.abs(b.vr) < 0.02
     if (!dragging && still) {
       body.current = { ...AT_REST }
       paint()
@@ -99,9 +99,8 @@ export default function IdCard() {
     const dy = event.clientY - current.startY
     if (Math.abs(dx) + Math.abs(dy) > CLICK_SLOP) current.moved = true
     target.current = {
-      x: clamp(dx, -180, 180),
-      y: clamp(dy, -60, 220),
-      r: clamp(dx * 0.1, -25, 25),
+      pull: clamp(dy, MIN_PULL, MAX_PULL),
+      r: clamp(dx * 0.12, -30, 30),
     }
     wake()
   }
@@ -123,7 +122,7 @@ export default function IdCard() {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault()
       const direction = event.key === 'ArrowLeft' ? -1 : 1
-      target.current = { x: direction * 60, y: 0, r: direction * 12 }
+      target.current = { pull: 0, r: direction * 14 }
       wake()
       window.clearTimeout(nudgeTimer.current)
       nudgeTimer.current = window.setTimeout(() => {

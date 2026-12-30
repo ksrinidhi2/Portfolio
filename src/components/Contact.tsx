@@ -18,28 +18,28 @@ export default function Contact() {
         <ul className="contact__links">
           <li>
             <a className="pill-link" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-              <span className="pill-link__mark" aria-hidden="true">in</span>
+              <img className="pill-link__icon" src="/logos/linkedin.svg" alt="" aria-hidden="true" />
               LinkedIn
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
             <a className="pill-link" href={site.github} target="_blank" rel="noopener noreferrer">
-              <span className="pill-link__mark" aria-hidden="true">GH</span>
+              <img className="pill-link__icon" src="/logos/github.svg" alt="" aria-hidden="true" />
               GitHub
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
             <a className="pill-link" href={site.resume} target="_blank" rel="noopener noreferrer">
-              <span className="pill-link__mark" aria-hidden="true">PDF</span>
+              <img className="pill-link__icon" src="/logos/pdf.svg" alt="" aria-hidden="true" />
               Resume
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
             <a className="pill-link" href={`mailto:${site.email}`}>
-              <span className="pill-link__mark" aria-hidden="true">@</span>
+              <img className="pill-link__icon" src="/logos/gmail.svg" alt="" aria-hidden="true" />
               {site.email}
             </a>
           </li>
