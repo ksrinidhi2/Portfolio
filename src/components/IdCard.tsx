@@ -158,7 +158,6 @@ export default function IdCard() {
         >
           <div className={`id-flip${flipped ? ' is-flipped' : ''}`}>
             <div className="id-face id-front" aria-hidden={flipped}>
-              <div className="id-front__top">{about.education[0]}</div>
               <ProjectImage
                 className="id-photo"
                 src={site.aboutPortrait}
@@ -167,10 +166,8 @@ export default function IdCard() {
               />
               <div className="id-front__name">{site.name}</div>
               <div className="id-front__meta">
-                <span>{about.education[1]}</span>
                 <span>{about.education[2]}</span>
               </div>
-              <div className="id-front__role">Aspiring Software Developer</div>
             </div>
 
             <div className="id-face id-back" aria-hidden={!flipped}>
