@@ -16,7 +16,9 @@ const AT_REST: Body = { pull: 0, r: 0, vPull: 0, vr: 0 }
 const NO_TARGET: Pose = { pull: 0, r: 0 }
 const CLICK_SLOP = 6
 const MAX_STEP = 1 / 30
-const MAX_PULL = 230
+const MAX_PULL = 260
+// Past this distance the strap stretches at half speed, like rubber.
+const STRETCH_START = 110
 const MIN_PULL = -20
 // Positive CSS rotate is clockwise, which swings a top-pivoted card's bottom to the left.
 // So a rightward drag needs a negative angle.
@@ -24,6 +26,10 @@ const SWING_GAIN = -0.2
 const MAX_SWING = 45
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
+
+/** Rubber-band feel: full movement at first, then half speed beyond STRETCH_START. */
+const stretch = (dy: number) =>
+  dy <= STRETCH_START ? dy : STRETCH_START + (dy - STRETCH_START) * 0.5
 
 export default function IdCard() {
   const [flipped, setFlipped] = useState(false)
@@ -51,8 +57,8 @@ export default function IdCard() {
     const dragging = drag.current !== null
 
     // Pull down the strap: a soft spring towards the target
-    const kPull = dragging ? 95 : 80
-    const cPull = 2 * Math.sqrt(kPull) * (dragging ? 0.75 : 0.5)
+    const kPull = dragging ? 60 : 70
+    const cPull = 2 * Math.sqrt(kPull) * (dragging ? 0.7 : 0.38)
     b.vPull += (kPull * (t.pull - b.pull) - cPull * b.vPull) * dt
     b.pull += b.vPull * dt
 
@@ -103,7 +109,7 @@ export default function IdCard() {
     const dy = event.clientY - current.startY
     if (Math.abs(dx) + Math.abs(dy) > CLICK_SLOP) current.moved = true
     target.current = {
-      pull: clamp(dy, MIN_PULL, MAX_PULL),
+      pull: clamp(stretch(dy), MIN_PULL, MAX_PULL),
       r: clamp(dx * SWING_GAIN, -MAX_SWING, MAX_SWING),
     }
     wake()
