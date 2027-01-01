@@ -55,6 +55,14 @@ export default function ProjectPage({ project }: { project: Project | undefined 
               ))}
             </ul>
           )}
+        <dl className="case__facts">
+          {project.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
         </div>
 
         <div className={`case__media case__media--${project.layout ?? 'row'}`}>
@@ -70,14 +78,6 @@ export default function ProjectPage({ project }: { project: Project | undefined 
         </div>
       </div>
 
-      <dl className="case__facts">
-        {project.facts.map((fact) => (
-          <div key={fact.label}>
-            <dt>{fact.label}</dt>
-            <dd>{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   )
 }

@@ -280,3 +280,13 @@
   color: var(--paper);
 }
 
+
+/* Facts sit under the summary, in the space beside the screenshots */
+.case__head .case__facts {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 36px;
+}
+
+.case__head .case__facts > div {
+  padding: 16px 0 18px;
+}
