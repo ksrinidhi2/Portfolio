@@ -85,7 +85,10 @@ export default function Contact() {
         <Sparkle className="contact__sparkle contact__sparkle--b" size={20} />
         <Sparkle className="contact__sparkle contact__sparkle--c" size={18} />
         <Sparkle className="contact__sparkle contact__sparkle--d" size={22} color="var(--rose-deep)" />
-        <Sparkle className="contact__squiggle-end" size={18} />
+        <svg className="contact__squiggle-end" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M 30 10 C 36 16, 30 26, 22 22 C 14 18, 18 8, 26 12 C 32 15, 24 26, 12 31" />
+          <circle cx="9" cy="33" r="2.8" />
+        </svg>
         <Sparkle className="contact__star-sticker" size={34} color="var(--rose)" />
 
         <button
