@@ -2,6 +2,26 @@ import { useState } from 'react'
 import { site } from '../data/site'
 import '../styles/contact.css'
 
+/** A four-point sparkle, drawn in a flat colour. */
+function Sparkle({
+  className,
+  size,
+  color = 'var(--navy)',
+}: {
+  className: string
+  size: number
+  color?: string
+}) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" style={{ color }}>
+      <path
+        d="M12 0 C12.6 7.4 16.6 11.4 24 12 C16.6 12.6 12.6 16.6 12 24 C11.4 16.6 7.4 12.6 0 12 C7.4 11.4 11.4 7.4 12 0Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
 export default function Contact() {
   const [showEmail, setShowEmail] = useState(false)
 
@@ -50,10 +70,26 @@ export default function Contact() {
       </div>
 
       <div className="contact__art">
+        <span className="contact__grid contact__grid--top" aria-hidden="true" />
+        <span className="contact__grid contact__grid--bottom" aria-hidden="true" />
         <span className="contact__circle" aria-hidden="true" />
         <span className="contact__sheet" aria-hidden="true" />
         <span className="contact__tape" aria-hidden="true" />
         <span className="contact__sticky" aria-hidden="true">Let’s build something.</span>
+
+        <svg className="contact__squiggle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 0 96 C 14 76, 26 66, 38 62 C 50 58, 52 46, 44 40 C 36 34, 30 46, 40 54 C 52 62, 72 52, 86 34 C 90 30, 95 28, 100 27" />
+        </svg>
+
+        <Sparkle className="contact__sparkle contact__sparkle--a" size={30} />
+        <Sparkle className="contact__sparkle contact__sparkle--b" size={20} />
+        <Sparkle className="contact__sparkle contact__sparkle--c" size={18} />
+        <Sparkle className="contact__sparkle contact__sparkle--d" size={22} color="var(--rose-deep)" />
+        <svg className="contact__rays" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M 8 30 L 16 22 M 12 36 L 22 30 M 24 10 L 34 4" />
+        </svg>
+        <Sparkle className="contact__star-sticker" size={34} color="var(--rose)" />
+
         <button
           type="button"
           className={`contact__note${showEmail ? ' contact__note--email' : ''}`}
@@ -61,6 +97,7 @@ export default function Contact() {
           onClick={() => setShowEmail((value) => !value)}
         >
           {showEmail ? site.email : 'Thanks for visiting!'}
+          <span className="contact__underline" aria-hidden="true" />
         </button>
       </div>
     </section>

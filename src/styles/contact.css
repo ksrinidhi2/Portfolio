@@ -158,3 +158,109 @@
     height: 400px;
   }
 }
+
+/* Decorations around the pinned note, in the style of the reference */
+.contact__grid {
+  position: absolute;
+  background-color: #fbf8f2;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.contact__grid--top {
+  top: -36px;
+  right: -24px;
+  width: 200px;
+  height: 90px;
+  transform: rotate(-8deg);
+  clip-path: polygon(0 10%, 12% 0, 30% 8%, 52% 0, 70% 9%, 88% 0, 100% 6%, 100% 100%, 90% 92%, 70% 100%, 48% 91%, 26% 100%, 10% 92%, 0 100%);
+}
+
+.contact__grid--bottom {
+  left: -50px;
+  bottom: -10px;
+  width: 230px;
+  height: 70px;
+  transform: rotate(8deg);
+  clip-path: polygon(0 0, 8% 10%, 24% 2%, 42% 10%, 60% 0, 78% 9%, 100% 2%, 100% 100%, 84% 90%, 64% 100%, 44% 90%, 22% 100%, 6% 92%, 0 100%);
+}
+
+.contact__sparkle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.contact__sparkle--a { top: 6%; left: 52%; }
+.contact__sparkle--b { top: 2%; left: 66%; }
+.contact__sparkle--c { top: 58%; left: 30%; }
+.contact__sparkle--d { top: 70%; left: 46%; }
+
+.contact__star-sticker {
+  position: absolute;
+  left: 8%;
+  bottom: 6%;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.contact__squiggle {
+  position: absolute;
+  left: -34%;
+  top: 30%;
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.contact__squiggle path {
+  vector-effect: non-scaling-stroke;
+}
+
+.contact__rays {
+  position: absolute;
+  top: 2%;
+  right: -2%;
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* Pink brush underline under the note text */
+.contact__underline {
+  position: absolute;
+  left: 30%;
+  right: 12%;
+  bottom: 12px;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--rose);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+/* Navy underline under the sticky note */
+.contact__sticky {
+  overflow: visible;
+}
+
+.contact__sticky::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 12%;
+  bottom: -14px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--navy);
+  transform: rotate(-3deg);
+}
