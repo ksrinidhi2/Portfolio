@@ -234,3 +234,21 @@
     grid-auto-flow: row;
   }
 }
+
+.case__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 12px 22px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.case__live:hover,
+.case__live:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}

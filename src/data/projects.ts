@@ -10,6 +10,8 @@ export type Project = {
   name: string
   meta: string
   tagline?: string
+  /** Live site, shown as a button on the project page. Leave out if none. */
+  liveUrl?: string
   summary: string
   tech: string[]
   facts: Fact[]
@@ -22,6 +24,7 @@ export const projects: Project[] = [
     name: 'UniLink',
     meta: 'Team Lead • Completed',
     tagline: 'Campus. Community. Connection.',
+    liveUrl: 'https://uni-link-eta.vercel.app/',
     summary:
       'A campus-only platform where students find lost belongings, buy and sell, borrow and lend, and message each other, instead of using scattered WhatsApp groups.',
     tech: ['HTML, CSS, JavaScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Cloudinary'],
@@ -29,7 +32,6 @@ export const projects: Project[] = [
       { label: 'Overview', value: 'A campus-only platform for students.' },
       { label: 'Features', value: 'Lost & Found, Marketplace, Borrow & Lend, Messaging, Notifications.' },
       { label: 'My role', value: 'Team lead.' },
-      { label: 'Live demo', value: 'uni-link-eta.vercel.app' },
     ],
     screens: [
       { src: '/projects/unilink-1.png', alt: 'UniLink home page showing recently listed items' },
