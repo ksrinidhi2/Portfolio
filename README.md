@@ -1,5 +1,7 @@
 # Srinidhi Karanam: developer portfolio
 
+Live site: https://portfolio-wheat-ten-c23z2jx75q.vercel.app/
+
 A personal portfolio site built with React 19, Vite 8, TypeScript and plain CSS. 
 
 ## Run it locally
