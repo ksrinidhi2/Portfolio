@@ -133,19 +133,6 @@
   transform: rotateY(180deg);
 }
 
-/* Colour: lavender front, rose back, paper-white interest blocks */
-.id-front {
-  background: var(--lavender-soft);
-}
-
-.id-back {
-  background: var(--rose);
-}
-
-.id-back__interests li {
-  background: var(--card);
-}
-
 /* Front and back headings: plain black, no coloured band */
 .id-front__top,
 .id-back__top {

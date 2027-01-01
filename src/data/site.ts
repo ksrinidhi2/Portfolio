@@ -13,8 +13,8 @@ export const site = {
    * with the same name (about-portrait.png), or change this path.
    */
   aboutPortrait: '/images/about-portrait.png',
-  /** Pencil-sketch version of the portrait, used on the ID card face. */
-  idPortrait: '/images/id-sketch.png',
+  /** Portrait on the ID card face: the colour illustration with the plant cropped out. */
+  idPortrait: '/images/id-portrait.png',
   /** Optional cover illustration, e.g. '/images/cover.png'. Leave empty for the placeholder. */
   coverIllustration: '',
 }
