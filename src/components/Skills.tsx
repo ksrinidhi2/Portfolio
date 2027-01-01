@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { skillGroups } from '../data/skills'
 import '../styles/skills.css'
 
@@ -14,12 +15,20 @@ export default function Skills() {
       </div>
 
       <div className="skills__groups">
-        {skillGroups.map((group) => (
-          <div key={group.id} className="skill-group">
+        {skillGroups.map((group, groupIndex) => (
+          <div
+            key={group.id}
+            className="skill-group"
+            style={{ '--group-i': groupIndex } as CSSProperties}
+          >
             <h3 className="skill-group__title">{group.title}</h3>
             <ul className="skill-group__badges">
-              {group.skills.map((skill) => (
-                <li key={skill.name} className="skill-badge">
+              {group.skills.map((skill, skillIndex) => (
+                <li
+                  key={skill.name}
+                  className="skill-badge"
+                  style={{ '--badge-i': skillIndex } as CSSProperties}
+                >
                   {skill.logo ? (
                     <img className="badge badge--logo" src={skill.logo} alt="" aria-hidden="true" />
                   ) : (

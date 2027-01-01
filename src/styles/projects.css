@@ -36,6 +36,13 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--ink) transparent;
+  cursor: grab;
+}
+
+.projects__grid.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
 }
 
 .projects__item {

@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { site } from '../data/site'
 import '../styles/contact.css'
 
 export default function Contact() {
+  const [showEmail, setShowEmail] = useState(false)
+
   return (
     <section id="contact" className="contact reveal" aria-labelledby="contact-title">
       <div className="contact__copy">
@@ -46,10 +49,17 @@ export default function Contact() {
         </ul>
       </div>
 
-      <div className="contact__art" aria-hidden="true">
-        <span className="contact__circle" />
-        <span className="contact__star">✦</span>
-        <span className="contact__note">Thanks for visiting!</span>
+      <div className="contact__art">
+        <span className="contact__circle" aria-hidden="true" />
+        <span className="contact__star" aria-hidden="true">✦</span>
+        <button
+          type="button"
+          className={`contact__note${showEmail ? ' contact__note--email' : ''}`}
+          aria-pressed={showEmail}
+          onClick={() => setShowEmail((value) => !value)}
+        >
+          {showEmail ? site.email : 'Thanks for visiting!'}
+        </button>
       </div>
     </section>
   )

@@ -93,10 +93,32 @@
   left: 4%;
   bottom: 14%;
   padding: 22px 34px 16px;
+  border: 0;
   background: var(--card);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
   transform: rotate(-6deg);
   font: 400 46px/1.1 var(--font-script);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.contact__note:hover {
+  transform: rotate(-2deg) translateY(-4px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
+}
+
+.contact__note:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+}
+
+.contact__note--email {
+  font: 600 22px/1.2 var(--font-body);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  max-width: 78%;
 }
 
 @media (max-width: 900px) {
