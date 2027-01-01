@@ -63,6 +63,17 @@
   object-fit: contain;
 }
 
+/* Rose circle behind the sheet */
+.contact__circle {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  width: 62%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--rose);
+}
+
 /* A pinned note on a lavender sheet, with pink tape, in the same style as the hero */
 .contact__art {
   position: relative;
@@ -86,8 +97,8 @@
   left: 50%;
   width: 130px;
   height: 34px;
-  background: var(--rose);
-  opacity: 0.85;
+  background: #f6efe3;
+  opacity: 0.95;
   transform: translateX(-50%) rotate(-5deg);
   clip-path: polygon(0 12%, 6% 0, 12% 10%, 20% 0, 28% 12%, 36% 0, 44% 10%, 52% 0, 60% 12%, 68% 0, 76% 10%, 84% 0, 92% 12%, 100% 4%, 100% 92%, 92% 100%, 84% 88%, 76% 100%, 68% 90%, 60% 100%, 52% 88%, 44% 100%, 36% 90%, 28% 100%, 20% 88%, 12% 100%, 6% 90%, 0 100%);
 }

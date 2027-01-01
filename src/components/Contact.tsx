@@ -50,6 +50,7 @@ export default function Contact() {
       </div>
 
       <div className="contact__art">
+        <span className="contact__circle" aria-hidden="true" />
         <span className="contact__sheet" aria-hidden="true" />
         <span className="contact__tape" aria-hidden="true" />
         <span className="contact__sticky" aria-hidden="true">Let’s build something.</span>
