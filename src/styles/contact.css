@@ -218,22 +218,18 @@
   pointer-events: none;
 }
 
+/* A small navy sparkle at the loose end of the doodle line */
+.contact__squiggle-end {
+  position: absolute;
+  left: calc(-34% - 9px);
+  top: calc(80% - 9px);
+  pointer-events: none;
+}
+
 .contact__squiggle path {
   vector-effect: non-scaling-stroke;
 }
 
-.contact__rays {
-  position: absolute;
-  top: 2%;
-  right: -2%;
-  width: 46px;
-  height: 46px;
-  fill: none;
-  stroke: var(--navy);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  pointer-events: none;
-}
 
 /* Pink brush underline under the note text */
 .contact__underline {
