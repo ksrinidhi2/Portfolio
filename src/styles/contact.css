@@ -225,6 +225,9 @@
   left: calc(-34% - 9px);
   top: calc(80% - 33px);
   width: 40px;
+  /* Turn the tip about its own point so the arrow points left, at the contact links */
+  transform-origin: 9px 33px;
+  transform: rotate(45deg);
   height: 40px;
   fill: none;
   stroke: var(--navy);

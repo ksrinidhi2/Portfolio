@@ -49,8 +49,8 @@
 /* Top-right scrapbook: lavender sheet, grid-paper scrap and torn tape */
 .about__scrapbook {
   position: absolute;
-  top: 44px;
-  right: clamp(24px, 5vw, 72px);
+  top: 0;
+  right: 0;
   width: 280px;
   height: 230px;
   pointer-events: none;
