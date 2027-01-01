@@ -181,19 +181,21 @@
 .case__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 0;
+}
+
+/* Every fact has its own top rule, so wrapped rows line up cleanly. */
+.case__facts > div {
+  padding: 22px 28px 26px;
   border-top: 1px solid var(--rule);
 }
 
-.case__facts > div {
-  padding: 22px 28px 0;
-}
-
-.case__facts > div:first-child {
+.case__facts > div:nth-child(3n + 1) {
   padding-left: 0;
 }
 
-.case__facts > div + div {
-  border-left: 1px solid var(--rule);
+.case__facts > div:nth-child(3n) {
+  padding-right: 0;
 }
 
 .case__facts dt {
@@ -220,14 +222,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .case__facts > div {
-    padding: 22px 0 0;
-  }
-
-  .case__facts > div + div {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-    margin-top: 22px;
+  .case__facts > div,
+  .case__facts > div:nth-child(3n + 1),
+  .case__facts > div:nth-child(3n) {
+    padding: 22px 0 26px;
   }
 }
 
@@ -253,4 +251,31 @@
 .case__live:focus-visible {
   background: var(--ink);
   color: var(--paper);
+}
+
+.projects__arrows {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.projects__arrow {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font: 400 22px/1 var(--font-body);
+  cursor: pointer;
+}
+
+.projects__arrow:hover:not(:disabled),
+.projects__arrow:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.projects__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
