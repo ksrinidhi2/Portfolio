@@ -89,6 +89,7 @@ export default function Contact() {
           <path d="M 17.7 30.7 L 9 33 L 11.3 24.3" />
         </svg>
         <Sparkle className="contact__star-sticker" size={34} color="var(--rose)" />
+        <span className="contact__scrap" aria-hidden="true">say hi</span>
 
         <button
           type="button"
