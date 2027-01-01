@@ -218,7 +218,7 @@
   pointer-events: none;
 }
 
-/* A small loop and dot at the loose end of the doodle line */
+/* An arrowhead at the loose end of the doodle line */
 .contact__squiggle-end {
   position: absolute;
   left: calc(-34% - 26px);
@@ -232,10 +232,7 @@
   pointer-events: none;
 }
 
-.contact__squiggle-end circle {
-  fill: var(--navy);
-  stroke: none;
-}
+
 
 .contact__squiggle path {
   vector-effect: non-scaling-stroke;
