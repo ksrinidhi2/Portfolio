@@ -16,9 +16,9 @@ const AT_REST: Body = { pull: 0, r: 0, vPull: 0, vr: 0 }
 const NO_TARGET: Pose = { pull: 0, r: 0 }
 const CLICK_SLOP = 6
 const MAX_STEP = 1 / 30
-const MAX_PULL = 260
-// Past this distance the strap stretches at half speed, like rubber.
-const STRETCH_START = 110
+const MAX_PULL = 380
+// Past this distance the strap stretches at a third of the speed, like rubber.
+const STRETCH_START = 150
 const MIN_PULL = -20
 // Positive CSS rotate is clockwise, which swings a top-pivoted card's bottom to the left.
 // So a rightward drag needs a negative angle.
@@ -29,7 +29,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 /** Rubber-band feel: full movement at first, then half speed beyond STRETCH_START. */
 const stretch = (dy: number) =>
-  dy <= STRETCH_START ? dy : STRETCH_START + (dy - STRETCH_START) * 0.5
+  dy <= STRETCH_START ? dy : STRETCH_START + (dy - STRETCH_START) * 0.35
 
 export default function IdCard() {
   const [flipped, setFlipped] = useState(false)
@@ -57,14 +57,14 @@ export default function IdCard() {
     const dragging = drag.current !== null
 
     // Pull down the strap: a soft spring towards the target
-    const kPull = dragging ? 60 : 70
-    const cPull = 2 * Math.sqrt(kPull) * (dragging ? 0.7 : 0.38)
+    const kPull = dragging ? 38 : 45
+    const cPull = 2 * Math.sqrt(kPull) * (dragging ? 0.6 : 0.3)
     b.vPull += (kPull * (t.pull - b.pull) - cPull * b.vPull) * dt
     b.pull += b.vPull * dt
 
     // Swing: a lightly damped pendulum, so it swings a few times before settling
-    const kRot = dragging ? 110 : 40
-    const cRot = 2 * Math.sqrt(kRot) * (dragging ? 0.8 : 0.16)
+    const kRot = dragging ? 90 : 40
+    const cRot = 2 * Math.sqrt(kRot) * (dragging ? 0.7 : 0.16)
     b.vr += (kRot * (t.r - b.r) - cRot * b.vr) * dt
     b.r += b.vr * dt
 
@@ -166,30 +166,14 @@ export default function IdCard() {
             <div className="id-face id-front" aria-hidden={flipped}>
               <ProjectImage
                 className="id-photo"
-                src={site.aboutPortrait}
-                alt="Portrait of Srinidhi Karanam"
-                label="Portrait placeholder: add public/images/about-portrait.png"
+                src={site.idPortrait}
+                alt="Pencil sketch portrait of Srinidhi Karanam"
+                label="Portrait placeholder: add public/images/id-sketch.png"
               />
               <div className="id-front__name">{site.name}</div>
             </div>
 
             <div className="id-face id-back" aria-hidden={!flipped}>
-              <div className="id-back__top">Find me</div>
-              <ul className="id-back__links">
-                <li>
-                  <a href={site.github} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${site.email}`}>Email</a>
-                </li>
-              </ul>
               <ul className="id-back__interests" aria-label="Interests">
                 {about.interests.map((interest) => (
                   <li key={interest}>{interest}</li>
