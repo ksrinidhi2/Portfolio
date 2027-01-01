@@ -62,6 +62,7 @@ export const projects: Project[] = [
     name: 'Hotel 404',
     meta: 'haX.baby 404 Hackathon • Interactive web experience',
     tagline: 'You came looking for a page. The hotel was looking for you.',
+    liveUrl: 'https://404-hackathon-mocha.vercel.app/',
     summary:
       'An interactive horror 404 page that turns a missing URL into an escape-room story set in a haunted hotel.',
     tech: ['React', 'Vite', 'JavaScript', 'CSS', 'LocalStorage'],
