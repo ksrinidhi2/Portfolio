@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import ProjectImage from './ProjectImage'
 import { about } from '../data/about'
-import { site } from '../data/site'
 import '../styles/about.css'
 
 /** Counts a number like "9.63/10" or "98.1%" up from zero when it scrolls into view. */
@@ -70,14 +68,6 @@ export default function About() {
           <p className="about__lead">{about.paragraph}</p>
           <p className="about__tagline">{about.tagline}</p>
         </div>
-
-        <figure className="about__photo">
-          <ProjectImage
-            src={site.aboutPortrait}
-            alt="Portrait of Srinidhi Karanam"
-            label="Portrait placeholder: add public/images/about-portrait.png"
-          />
-        </figure>
       </div>
 
       <div className="about__facts">

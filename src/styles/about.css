@@ -7,9 +7,8 @@
 
 .about__top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
 }
 
 .about__title {
@@ -48,28 +47,6 @@
 }
 
 /* Portrait with a slight tilt, like a printed photo */
-.about__photo {
-  justify-self: end;
-  width: min(100%, 520px);
-  padding: 14px 14px 18px;
-  background: #fff;
-  box-shadow: 0 10px 26px rgba(40, 28, 32, 0.16);
-  transform: rotate(1.5deg);
-  transition: transform 0.5s ease;
-}
-
-.about__photo:hover {
-  transform: rotate(0deg);
-}
-
-.about__photo .project-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: 58% 22%;
-}
-
 .about__lav {
   top: 36%;
   right: 0;
@@ -116,10 +93,6 @@
 @media (max-width: 900px) {
   .about__top {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .about__photo {
-    justify-self: center;
   }
 
   .about__facts {
