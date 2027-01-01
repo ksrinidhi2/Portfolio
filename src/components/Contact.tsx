@@ -50,8 +50,8 @@ export default function Contact() {
       </div>
 
       <div className="contact__art">
-        <span className="contact__circle" aria-hidden="true" />
-        <span className="contact__star" aria-hidden="true">✦</span>
+        <span className="contact__sheet" aria-hidden="true" />
+        <span className="contact__tape" aria-hidden="true" />
         <button
           type="button"
           className={`contact__note${showEmail ? ' contact__note--email' : ''}`}
