@@ -46,6 +46,59 @@
   text-underline-offset: 6px;
 }
 
+/* Top-right scrapbook: lavender sheet, grid-paper scrap and torn tape */
+.about__scrapbook {
+  position: absolute;
+  top: 44px;
+  right: clamp(24px, 5vw, 72px);
+  width: 280px;
+  height: 230px;
+  pointer-events: none;
+}
+
+.about__sheet {
+  position: absolute;
+  left: 18%;
+  top: 14%;
+  width: 80%;
+  height: 78%;
+  background: var(--lavender-soft);
+  box-shadow: 0 10px 22px rgba(40, 28, 32, 0.12);
+  transform: rotate(5deg);
+}
+
+.about__grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 128px;
+  height: 100px;
+  background-color: #fbf8f2;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  transform: rotate(-6deg);
+}
+
+.about__tape {
+  position: absolute;
+  right: 18px;
+  top: 2px;
+  width: 110px;
+  height: 30px;
+  background: #f6efe3;
+  opacity: 0.95;
+  transform: rotate(4deg);
+  clip-path: polygon(0 12%, 6% 0, 12% 10%, 20% 0, 28% 12%, 36% 0, 44% 10%, 52% 0, 60% 12%, 68% 0, 76% 10%, 84% 0, 92% 12%, 100% 4%, 100% 92%, 92% 100%, 84% 88%, 76% 100%, 68% 90%, 60% 100%, 52% 88%, 44% 100%, 36% 90%, 28% 100%, 20% 88%, 12% 100%, 6% 90%, 0 100%);
+}
+
+@media (max-width: 760px) {
+  .about__scrapbook {
+    display: none;
+  }
+}
+
 /* Portrait with a slight tilt, like a printed photo */
 .about__lav {
   top: 36%;

@@ -57,6 +57,12 @@ export default function About() {
     <section id="about" className="about reveal" aria-labelledby="about-title">
       <span className="deco about__lav" aria-hidden="true" />
 
+      <div className="about__scrapbook" aria-hidden="true">
+        <span className="about__sheet" />
+        <span className="about__grid" />
+        <span className="about__tape" />
+      </div>
+
       <div className="about__top">
         <div className="about__text">
           <h2 id="about-title" className="title-xl about__title">

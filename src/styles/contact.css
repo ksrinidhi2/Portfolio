@@ -240,24 +240,6 @@
 }
 
 
-/* Torn paper scrap at the end of the doodle arrow */
-.contact__scrap {
-  position: absolute;
-  left: calc(-34% - 118px);
-  top: calc(80% + 8px);
-  width: 118px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  background: #fffdfb;
-  box-shadow: 0 6px 12px rgba(40, 28, 32, 0.14);
-  clip-path: polygon(0 8%, 9% 0, 18% 9%, 30% 0, 41% 10%, 55% 0, 68% 9%, 80% 0, 91% 8%, 100% 2%, 100% 92%, 90% 100%, 78% 90%, 64% 100%, 50% 91%, 37% 100%, 24% 90%, 12% 100%, 0 92%);
-  transform: rotate(-4deg);
-  font: 400 26px/1 var(--font-script);
-  color: var(--ink);
-  pointer-events: none;
-}
-
 /* Pink brush underline under the note text */
 .contact__underline {
   position: absolute;
