@@ -194,7 +194,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -202,15 +202,27 @@
 }
 
 .id-back__interests li {
-  flex: 1;
+  flex: none;
+  height: 42px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border: 1px solid var(--ink);
-  font: 400 clamp(28px, 2.6vw, 36px)/1.05 var(--font-display);
-  text-align: center;
+  align-items: flex-end;
+  padding: 0 2px 6px;
+  font: 400 clamp(24px, 2.2vw, 30px)/1 var(--font-display);
   text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Back: ruled notebook paper, one interest written on each line */
+.id-back {
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 41px,
+    rgba(52, 68, 127, 0.35) 41px 42px
+  );
+  background-position: 0 18px;
+  padding-top: 18px;
 }
 
 /* Drop-in: the card swings into place around the fixed anchor */
