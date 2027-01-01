@@ -62,7 +62,7 @@
   top: 14%;
   width: 80%;
   height: 78%;
-  background: var(--lavender-soft);
+  background: var(--lavender);
   box-shadow: 0 10px 22px rgba(40, 28, 32, 0.12);
   transform: rotate(5deg);
 }
