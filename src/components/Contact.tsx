@@ -77,17 +77,15 @@ export default function Contact() {
         <span className="contact__tape" aria-hidden="true" />
         <span className="contact__sticky" aria-hidden="true">Let’s build something.</span>
 
-        <svg className="contact__squiggle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 0 96 C 14 76, 26 66, 38 62 C 50 58, 52 46, 44 40 C 36 34, 30 46, 40 54 C 52 62, 72 52, 86 34 C 90 30, 95 28, 100 27" />
+        <svg className="contact__doodle" viewBox="0 0 488 290" aria-hidden="true">
+          <path d="M 472 70 C 430 76, 392 104, 356 114 C 330 122, 310 112, 316 96 C 322 80, 346 82, 354 100 C 362 118, 330 140, 300 140 C 230 150, 120 200, 18 255" />
+          <path className="contact__doodle-head" d="M 30 254.3 L 18 255 L 25.2 245.4" />
         </svg>
 
         <Sparkle className="contact__sparkle contact__sparkle--a" size={30} />
         <Sparkle className="contact__sparkle contact__sparkle--b" size={20} />
         <Sparkle className="contact__sparkle contact__sparkle--c" size={18} />
         <Sparkle className="contact__sparkle contact__sparkle--d" size={22} color="var(--rose-deep)" />
-        <svg className="contact__squiggle-end" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M 17.7 30.7 L 9 33 L 11.3 24.3" />
-        </svg>
         <Sparkle className="contact__star-sticker" size={34} color="var(--rose)" />
 
         <button

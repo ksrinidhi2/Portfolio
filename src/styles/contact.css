@@ -205,42 +205,25 @@
   pointer-events: none;
 }
 
-.contact__squiggle {
+/* One hand-drawn doodle: from the note, through a loop, to an arrowhead at the contact links */
+.contact__doodle {
   position: absolute;
-  left: -34%;
-  top: 30%;
-  width: 52%;
-  height: 52%;
+  left: -70%;
+  top: 30.6%;
+  width: 85.3%;
+  height: 60.4%;
   fill: none;
   stroke: var(--navy);
   stroke-width: 2.2;
   stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: none;
 }
 
-/* An arrowhead at the loose end of the doodle line */
-.contact__squiggle-end {
-  position: absolute;
-  /* The tip (9, 33 in the 40px box) sits exactly on the doodle's start point */
-  left: calc(-34% - 9px);
-  top: calc(80% - 33px);
-  width: 40px;
-  /* Turn the tip about its own point so the arrow points left, at the contact links */
-  transform-origin: 9px 33px;
-  transform: rotate(45deg);
-  height: 40px;
-  fill: none;
-  stroke: var(--navy);
-  stroke-width: 2;
-  stroke-linecap: round;
-  pointer-events: none;
-}
-
-
-
-.contact__squiggle path {
+.contact__doodle path {
   vector-effect: non-scaling-stroke;
 }
+
 
 
 /* Pink brush underline under the note text */
