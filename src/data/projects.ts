@@ -12,6 +12,10 @@ export type Project = {
   tagline?: string
   /** Live site, shown as a button on the project page. Leave out if none. */
   liveUrl?: string
+  /** GitHub repository, shown as a button on the project page. */
+  repoUrl?: string
+  /** How screenshots are arranged: side by side (default), stacked, or phone-sized. */
+  layout?: 'row' | 'stack' | 'phones'
   summary: string
   tech: string[]
   facts: Fact[]
@@ -25,6 +29,8 @@ export const projects: Project[] = [
     meta: 'Team Lead • Completed',
     tagline: 'Campus. Community. Connection.',
     liveUrl: 'https://uni-link-eta.vercel.app/',
+    repoUrl: 'https://github.com/ksrinidhi2/UniLink',
+    layout: 'stack',
     summary:
       'A campus-only platform where students find lost belongings, buy and sell, borrow and lend, and message each other, instead of using scattered WhatsApp groups.',
     tech: ['HTML, CSS, JavaScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Cloudinary'],
@@ -43,6 +49,8 @@ export const projects: Project[] = [
     name: 'MEMOGRAM',
     meta: 'Smart India Hackathon 2026 • Team AspireGen',
     tagline: 'Gentle memory support for elderly users.',
+    repoUrl: 'https://github.com/RohithaGuduru/MemoGram',
+    layout: 'phones',
     summary:
       'An AI-enabled cognitive gaming and memory assistance app for elderly users with memory difficulties and dementia, with a separate caretaker portal.',
     tech: [],
@@ -63,6 +71,7 @@ export const projects: Project[] = [
     meta: 'haX.baby 404 Hackathon • Interactive web experience',
     tagline: 'You came looking for a page. The hotel was looking for you.',
     liveUrl: 'https://404-hackathon-mocha.vercel.app/',
+    repoUrl: 'https://github.com/ksrinidhi2/404-hackathon',
     summary:
       'An interactive horror 404 page that turns a missing URL into an escape-room story set in a haunted hotel.',
     tech: ['React', 'Vite', 'JavaScript', 'CSS', 'LocalStorage'],

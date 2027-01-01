@@ -28,12 +28,23 @@ export default function ProjectPage({ project }: { project: Project | undefined 
           </h1>
           {project.tagline && <p className="case__tagline">{project.tagline}</p>}
           <p className="case__summary">{project.summary}</p>
-          {project.liveUrl && (
-            <a className="case__live" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              Live demo
-              <span className="visually-hidden"> (opens in a new tab)</span>
-              <span aria-hidden="true"> ↗</span>
-            </a>
+          {(project.liveUrl || project.repoUrl) && (
+            <div className="case__links">
+              {project.liveUrl && (
+                <a className="case__link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  Live demo
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              )}
+              {project.repoUrl && (
+                <a className="case__link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub repo
+                  <span className="visually-hidden"> (opens in a new tab)</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              )}
+            </div>
           )}
           {project.tech.length > 0 && (
             <ul className="chips" aria-label="Tech stack">
@@ -46,7 +57,7 @@ export default function ProjectPage({ project }: { project: Project | undefined 
           )}
         </div>
 
-        <div className="case__media">
+        <div className={`case__media case__media--${project.layout ?? 'row'}`}>
           {project.screens.map((screen, index) => (
             <ProjectImage
               key={screen.src}

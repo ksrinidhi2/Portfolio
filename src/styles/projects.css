@@ -170,6 +170,26 @@
   gap: 16px;
 }
 
+/* Two screens stacked, one above the other */
+.case__media--stack {
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: 24px;
+}
+
+/* Phone screens: keep their natural width and a fixed height, so they take less room */
+.case__media--phones {
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  justify-content: start;
+  align-items: start;
+}
+
+.case__media--phones .case__img {
+  width: auto;
+  height: min(520px, 62vh);
+}
+
 .case__img {
   width: 100%;
   height: auto;
@@ -235,7 +255,14 @@
   }
 }
 
-.case__live {
+.case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.case__link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -247,35 +274,9 @@
   text-decoration: none;
 }
 
-.case__live:hover,
-.case__live:focus-visible {
+.case__link:hover,
+.case__link:focus-visible {
   background: var(--ink);
   color: var(--paper);
 }
 
-.projects__arrows {
-  display: flex;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.projects__arrow {
-  width: 52px;
-  height: 52px;
-  border: 1px solid var(--ink);
-  background: var(--card);
-  color: var(--ink);
-  font: 400 22px/1 var(--font-body);
-  cursor: pointer;
-}
-
-.projects__arrow:hover:not(:disabled),
-.projects__arrow:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.projects__arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-}

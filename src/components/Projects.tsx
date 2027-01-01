@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import ProjectCard from './ProjectCard'
 import { projects } from '../data/projects'
 import '../styles/projects.css'
@@ -6,33 +6,6 @@ import '../styles/projects.css'
 export default function Projects() {
   const gridRef = useRef<HTMLUListElement>(null)
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false })
-  const [atStart, setAtStart] = useState(true)
-  const [atEnd, setAtEnd] = useState(false)
-
-  // Keep the arrow buttons dimmed when there is nothing further to scroll to.
-  const updateEdges = () => {
-    const grid = gridRef.current
-    if (!grid) return
-    const max = grid.scrollWidth - grid.clientWidth
-    setAtStart(grid.scrollLeft <= 8)
-    setAtEnd(grid.scrollLeft >= max - 8)
-  }
-
-  useEffect(() => {
-    updateEdges()
-    window.addEventListener('resize', updateEdges)
-    return () => window.removeEventListener('resize', updateEdges)
-  }, [])
-
-  const scrollByCard = (direction: 1 | -1) => {
-    const grid = gridRef.current
-    if (!grid) return
-    const card = grid.querySelector<HTMLElement>('li')
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0
-    const step = (card?.offsetWidth ?? 320) + gap
-    grid.scrollBy({ left: direction * step, behavior: 'smooth' })
-  }
-
   // Mouse only: touch and trackpad already scroll natively.
   const onPointerDown = (event: React.PointerEvent<HTMLUListElement>) => {
     const grid = gridRef.current
@@ -72,26 +45,6 @@ export default function Projects() {
           Work.
         </h2>
         <p className="projects__lede">A collection of ideas, creativity and code.</p>
-        <div className="projects__arrows">
-          <button
-            type="button"
-            className="projects__arrow"
-            aria-label="Scroll projects left"
-            disabled={atStart}
-            onClick={() => scrollByCard(-1)}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            className="projects__arrow"
-            aria-label="Scroll projects right"
-            disabled={atEnd}
-            onClick={() => scrollByCard(1)}
-          >
-            →
-          </button>
-        </div>
       </div>
 
       <ul
@@ -103,7 +56,6 @@ export default function Projects() {
         onPointerLeave={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
-        onScroll={updateEdges}
         onDragStart={(event) => event.preventDefault()}
       >
         {projects.map((project, index) => (
